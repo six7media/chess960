@@ -12,7 +12,7 @@ None of the others: no accounts, personal data, uploads, payments, AI, API, back
 
 ## System model
 
-- **What it is:** static files served read-only by Caddy in a container, behind the shared edge. All game logic runs in the visitor's browser and nothing is sent back.
+- **What it is:** static files served read-only by nginx in a container, behind the shared edge. All game logic runs in the visitor's browser and nothing is sent back.
 - **Actors:** anonymous visitors only. **Third parties and secrets:** none.
 - **Entry points:** `GET /960/*`, and the `?position=` query value, read in the browser.
 
@@ -32,12 +32,12 @@ Not applicable: SSRF, redirects to outside, uploads, deserialization, sessions, 
 
 ## Findings
 
-- **Secret scan:** pass. **Shipped npm packages:** none vulnerable.
-- **Fixed for this release:** one critical and several high findings in development packages (`cross-spawn`, `basic-ftp`), by `overrides` in `package.json`.
-- **Open, medium and low:** `glob` and `minimatch`, development only; fix by 2027-03-14.
-- **Open, static analysis:** `shell=True` in `scripts/run_checks.py` and a dynamic URL in `scripts/site_baseline.py`. Developer scripts copied from the kit that run commands and URLs the developer supplies; not shipped.
-- **Open, container:** high advisories inside the Caddy binary (JOSE keys, zstd decoding, HTML parsing), features this configuration does not use. Update the pinned image by 2027-01-13.
+None open on 2026-12-14: `secret-scan`, `dependency-scan` and `sast` pass, and Trivy finds nothing in the container image.
+
+- **Packages:** `eslint`, `typescript-eslint` and `@lhci/cli` updates cleared the last `glob` and `minimatch` advisories.
+- **Container:** nginx from Alpine replaced the Caddy image, whose binary carried advisories with no fixed release. Packages are upgraded when the image is built, so rebuilding picks up new fixes.
+- **Scripts:** `scripts/run_checks.py` no longer uses a shell. `scripts/site_baseline.py` refuses anything but `http` and `https`; the scanner can't see that check, so that one line carries a `nosemgrep` note.
 
 ## Re-review when
 
-The game gains any data, network call or account, before any production release, or when the Caddy image is replaced.
+The game gains any data, network call or account, before any production release, or when the web server is replaced.

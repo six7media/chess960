@@ -67,7 +67,7 @@ def main():
             else:
                 print(f'== {check}: {command}', flush=True)
                 ran += 1
-                code = subprocess.run(command, shell=True, cwd=ROOT).returncode
+                code = subprocess.run(shlex.split(command), cwd=ROOT).returncode
                 result = 'pass' if code == 0 else f'FAIL (exit {code})'
         failed += result.startswith('FAIL')
         results.append({'id': check, 'command': command, 'result': result,

@@ -83,8 +83,12 @@ class Page(HTMLParser):
 
 def fetch(url, method='GET', timeout=15):
     """(status, headers, body text); status 0 when the request failed outright."""
+    if urllib.parse.urlsplit(url).scheme not in ('http', 'https'):  # a page's link could say file://
+        return 0, {}, ''
     request = urllib.request.Request(url, method=method, headers={'User-Agent': AGENT})
     try:
+        # http and https only, checked above.
+        # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
         with urllib.request.urlopen(request, timeout=timeout) as response:
             body = response.read(2_000_000).decode('utf-8', 'replace') if method == 'GET' else ''
             return response.status, {k.lower(): v for k, v in response.headers.items()}, body

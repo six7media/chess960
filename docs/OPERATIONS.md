@@ -9,5 +9,5 @@ Demo at `https://six7.pw/960/`, on the demo server through Lindblum's demo deplo
 - **Configuration:** `PORT` and `LINDBLUM_BASE_PATH`, both set by Lindblum. No secrets, no data volume, so nothing to back up or migrate.
 - **Local copy of the container:** `podman build -t chess960 .`, then `podman run --rm -p 127.0.0.1:8080:8080 chess960` and open `http://127.0.0.1:8080/960/`.
 - **Checks on a deployment:** `BASE_URL=https://six7.pw/960/ npx playwright test tests/play.spec.ts`, and `python3 scripts/site_baseline.py --url https://six7.pw/960/ --demo`.
-- **Logs:** Caddy's start-up and error lines only, in the container's journal. The site keeps no access log.
+- **Logs:** nginx's warnings and errors only, in the container's journal. The site keeps no access log.
 - **Source:** the public repository `six7media/chess960`, linked in the footer (GPL-3.0-or-later).
