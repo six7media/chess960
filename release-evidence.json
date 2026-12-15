@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "release_id": null,
+  "stage": null,
+  "commit": null,
+  "tag": null,
+  "destination": null,
+  "owner": null,
+  "approval_reference": null,
+  "recorded_at": null,
+  "required_checks": [
+    "tests",
+    "secret-scan",
+    "security-review",
+    "dependency-license-review",
+    "public-source-release",
+    "rollback-plan",
+    "site-baseline",
+    "design-review",
+    "backup-restore"
+  ],
+  "checks": [
+    {
+      "id": "tests",
+      "command": null,
+      "result": "not-run",
+      "ran_at": null,
+      "evidence": null
+    },
+    {
+      "id": "secret-scan",
+      "command": null,
+      "result": "not-run",
+      "ran_at": null,
+      "evidence": null
+    },
+    {
+      "id": "security-review",
+      "command": "manual",
+      "result": "not-run",
+      "ran_at": null,
+      "evidence": "docs/SECURITY-REVIEW.md"
+    },
+    {
+      "id": "dependency-license-review",
+      "command": null,
+      "result": "not-run",
+      "ran_at": null,
+      "evidence": null
+    },
+    {
+      "id": "public-source-release",
+      "command": null,
+      "result": "not-run",
+      "ran_at": null,
+      "evidence": null
+    },
+    {
+      "id": "rollback-plan",
+      "command": null,
+      "result": "not-run",
+      "ran_at": null,
+      "evidence": null
+    },
+    {
+      "id": "site-baseline",
+      "command": null,
+      "result": "not-run",
+      "ran_at": null,
+      "evidence": null
+    },
+    {
+      "id": "design-review",
+      "command": null,
+      "result": "not-run",
+      "ran_at": null,
+      "evidence": null
+    },
+    {
+      "id": "backup-restore",
+      "command": null,
+      "result": "not-run",
+      "ran_at": null,
+      "evidence": null
+    }
+  ],
+  "accepted_exceptions": []
+}

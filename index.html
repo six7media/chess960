@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-style="arcade-afterglow" data-palette="lime-raspberry-ink" data-fonts="modular">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chess960: a two-player game</title>
+  <meta name="description" content="Play Chess960 with a friend on one screen. Shuffle the starting position until you both like it, then start.">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#292A2D">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/app.css">
+</head>
+<body>
+  <a class="kn-skip" href="#board">Skip to the board</a>
+  <header class="kn-header">
+    <h1 class="kn-brand neon">Chess960</h1>
+    <p class="tagline">Two players, one board, 960 ways to begin.</p>
+  </header>
+
+  <main class="layout">
+    <section class="board-area" aria-labelledby="board-heading">
+      <h2 id="board-heading" class="kn-sr">Board</h2>
+      <p id="board-help" class="kn-sr">Arrow keys move between squares. Enter or Space selects a piece, then a square to move to.</p>
+      <div id="board" class="board" role="group" aria-labelledby="board-heading" aria-describedby="board-help" tabindex="-1"></div>
+    </section>
+
+    <div class="side">
+      <section id="setup" class="panel" aria-labelledby="setup-heading">
+        <h2 id="setup-heading">Starting position</h2>
+        <p class="position"><span class="position-number">No. <span id="position-number"></span></span> <span id="position-rank" class="position-rank"></span></p>
+        <p id="position-live" class="kn-sr" role="status"></p>
+        <p>Shuffle until you both like it, then start.</p>
+        <div class="buttons">
+          <button id="shuffle" class="btn-signal" type="button">Shuffle</button>
+          <button id="start" class="btn-signal" type="button">Start game</button>
+        </div>
+      </section>
+
+      <section id="play" class="panel" aria-labelledby="play-heading" hidden>
+        <h2 id="play-heading">Game <span class="position-number">No. <span id="play-number"></span></span></h2>
+        <p id="status" class="status" role="status"></p>
+        <div class="buttons">
+          <button id="undo" class="kn-ghost" type="button">Undo move</button>
+          <button id="flip" class="kn-ghost" type="button" aria-pressed="false">Flip board</button>
+          <button id="claim" class="kn-ghost" type="button" hidden>Claim draw</button>
+          <button id="new-game" class="kn-ghost" type="button">New game</button>
+        </div>
+        <h3 id="moves-heading">Moves</h3>
+        <p id="no-moves" class="muted">No moves yet. White moves first.</p>
+        <ol id="moves" class="moves" aria-labelledby="moves-heading" tabindex="0" hidden></ol>
+      </section>
+
+      <p class="how">Tap a piece, then a marked square. To castle, move the king onto its own rook. Pass the device after each move.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Chess960 <span id="version"></span> · Free software under the GNU GPL, version 3 or later ·
+      <a class="kn-link" href="./LICENSE.txt">Licence</a> · <a class="kn-link" href="./NOTICES.txt">Credits</a> ·
+      <a class="kn-link" href="https://github.com/six7media/chess960">Source code</a></p>
+  </footer>
+
+  <dialog id="promotion-dialog" class="kn-dialog" aria-labelledby="promotion-heading">
+    <h2 id="promotion-heading">Promote the pawn to</h2>
+    <div id="promotion-choices" class="promotion-choices"></div>
+    <div class="kn-actions"><button class="kn-ghost" type="button" data-close="">Cancel</button></div>
+  </dialog>
+
+  <dialog id="new-game-dialog" class="kn-dialog" aria-labelledby="new-game-heading" aria-describedby="new-game-detail">
+    <h2 id="new-game-heading">Start a new game?</h2>
+    <p id="new-game-detail"></p>
+    <div class="kn-actions">
+      <button class="kn-ghost" type="button" data-close="">Keep playing</button>
+      <button class="btn-signal" type="button" data-close="confirm">New game</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "name": "chess960",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Two-player Chess960 with a shuffled start",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/handjet": "^5.3.1",
+    "@fontsource/overpass": "^5.3.0",
+    "chessops": "^0.15.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.0",
+    "eslint": "^10.14.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.72.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0"
+  },
+  "overrides": {
+    "cross-spawn": "^7.1.1",
+    "basic-ftp": "^6.2.4"
+  }
+}

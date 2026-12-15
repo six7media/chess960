@@ -1,0 +1,49 @@
+/* Button styles. Each reads role tokens only, so it works in any palette and both themes.
+   All meet the 44 px comfort target, keep the base focus ring (offset outside the button),
+   and signal hover with shape or rings rather than a colour change, so label contrast never drops. */
+
+.btn-signal, .btn-stamp, .btn-enamel, .btn-ticket, .btn-label-tape, .btn-tab {
+  min-height: var(--target-min, 44px); min-width: var(--target-min, 44px);
+  padding: .55rem 1.1rem;
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  font: 600 var(--step-0, 1rem)/1.1 var(--font-body, system-ui, sans-serif);
+  text-decoration: none; cursor: pointer;
+  transition: transform var(--dur-fast, 140ms) var(--ease-standard, ease), box-shadow var(--dur-fast, 140ms) var(--ease-standard, ease);
+}
+:is(.btn-signal, .btn-stamp, .btn-enamel, .btn-ticket, .btn-label-tape, .btn-tab):disabled,
+:is(.btn-signal, .btn-stamp, .btn-enamel, .btn-ticket, .btn-label-tape, .btn-tab)[aria-disabled="true"] {
+  opacity: .5; cursor: not-allowed;
+}
+
+/* signal: a flat flag with an inset rim */
+.btn-signal { background: var(--primary); color: var(--on-primary); border: 0; border-radius: 2px; box-shadow: inset 0 0 0 3px var(--primary), inset 0 0 0 5px var(--on-primary); }
+.btn-signal:hover { box-shadow: inset 0 0 0 2px var(--primary), inset 0 0 0 7px var(--on-primary); }
+.btn-signal:active { transform: translateY(1px); }
+
+/* stamp: an ink stamp with a double rule and a slight tilt */
+.btn-stamp { background: transparent; color: var(--text); border: 3px double currentColor; border-radius: 4px; text-transform: uppercase; letter-spacing: .12em; transform: rotate(-2deg); }
+.btn-stamp:hover { box-shadow: inset 0 0 0 2px currentColor; }
+.btn-stamp:active { transform: rotate(-2deg) scale(.96); }
+
+/* enamel: a glossy enamel plate with an inner rule */
+.btn-enamel { background: var(--accent) linear-gradient(rgb(255 255 255 / .14), transparent 40%); color: var(--on-accent); border: 0; border-radius: 10px; box-shadow: inset 0 0 0 3px var(--accent), inset 0 0 0 5px var(--on-accent), 0 2px 0 rgb(0 0 0 / .35); }
+.btn-enamel:hover { box-shadow: inset 0 0 0 3px var(--accent), inset 0 0 0 5px var(--on-accent), 0 4px 0 rgb(0 0 0 / .35); transform: translateY(-1px); }
+.btn-enamel:active { transform: translateY(1px); box-shadow: inset 0 0 0 3px var(--accent), inset 0 0 0 5px var(--on-accent); }
+
+/* ticket: perforated notches on both ends; the mask is on a backing layer so it never clips the focus ring */
+.btn-ticket { position: relative; isolation: isolate; background: transparent; color: var(--text); border: 0; padding-inline: 1.5rem; }
+.btn-ticket::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 4px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--border);
+  -webkit-mask: radial-gradient(circle at 0 50%, transparent 7px, #000 7.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 7px, #000 7.5px) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle at 0 50%, transparent 7px, #000 7.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 7px, #000 7.5px) right / 51% 100% no-repeat; }
+.btn-ticket:hover::before { box-shadow: inset 0 0 0 2.5px var(--border); }
+.btn-ticket:active { transform: translateY(1px); }
+
+/* label-tape: embossed label-maker tape */
+.btn-label-tape { background: var(--text) linear-gradient(rgb(255 255 255 / .08), transparent 50%, rgb(0 0 0 / .12)); color: var(--bg); border: 0; border-radius: 3px; font-family: var(--font-mono, ui-monospace, monospace); text-transform: uppercase; letter-spacing: .14em; }
+.btn-label-tape:hover { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--text); }
+.btn-label-tape:active { transform: translateY(1px); }
+
+/* tab: a die-cut folder tab; mark the current one with aria-pressed or aria-selected */
+.btn-tab { background: var(--surface); color: var(--text); border: var(--border-width, 1px) solid var(--border); border-bottom: 0; border-radius: var(--radius-panel, .75rem) var(--radius-panel, .75rem) 0 0; padding-inline: 1.3rem; }
+.btn-tab:hover { box-shadow: inset 0 -3px 0 var(--accent); }
+.btn-tab:is([aria-pressed="true"], [aria-selected="true"]) { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }

@@ -1,0 +1,110 @@
+/* Chess960. Look: the kit style library's Arcade Afterglow (lib/ is copied from it unchanged);
+   everything below is this project's own layout and board. */
+@import '@fontsource/handjet/latin-600.css';
+@import '@fontsource/overpass/latin-400.css';
+@import '@fontsource/overpass/latin-700.css';
+@import './lib/base.css';
+@import './lib/palettes.css';
+@import './lib/fonts.css';
+@import './lib/styles.css';
+@import './lib/buttons.css';
+@import './lib/components.css';
+
+:root {
+  /* Board colours are fixed, not themed: both piece colours must stay readable on both squares. */
+  --sq-light: #E2EBC0;
+  --sq-dark: #CC4385;
+  --sq-ink: #000;
+  --sq-selected: #FFD276;
+}
+
+/* The library's forced-colours button border loses to .btn-signal's own `border: 0`; restore it. */
+@media (forced-colors: active) { .btn-signal { border: 2px solid ButtonText; } }
+@media (max-width: 22rem) { .sq .coord { display: none; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; line-height: var(--line-body); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: var(--line-tight); margin: 0; letter-spacing: .03em; }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-2); margin-top: var(--space-6); }
+p { margin: var(--space-2) 0 0; }
+[hidden] { display: none !important; }
+.muted { color: var(--muted); }
+
+.kn-header { align-items: baseline; }
+.kn-brand.neon { margin: 0; font-size: var(--step-4); letter-spacing: .06em; text-shadow: 0 0 6px var(--primary), 0 0 18px var(--primary); }
+.tagline { margin: 0; color: var(--muted); }
+/* The neon sign flickers on once: two dips in under a second, then it holds. */
+@media (prefers-reduced-motion: no-preference) {
+  .kn-brand.neon { animation: neon-on 900ms linear 1 both; }
+  @keyframes neon-on { 0% { opacity: .2; } 18% { opacity: 1; } 30% { opacity: .35; } 48% { opacity: 1; } 62% { opacity: .5; } 100% { opacity: 1; } }
+}
+
+.layout { flex: 1; width: 100%; max-width: 68rem; margin: 0 auto; padding: var(--space-4) var(--space-2) var(--space-8); display: grid; gap: var(--space-6); align-content: start; }
+@media (min-width: 26rem) { .layout { padding-inline: var(--space-4); } }
+@media (min-width: 54rem) {
+  .layout { grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem); align-items: start; }
+}
+.board-area { min-width: 0; }
+.side { display: grid; gap: var(--space-4); align-content: start; min-width: 0; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-panel); padding: var(--space-4); }
+.buttons { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+.how { color: var(--muted); font-size: var(--step--1); }
+
+.position { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); }
+.position-number { font-family: var(--font-numerals); font-size: var(--step-2); color: var(--muted); white-space: nowrap; }
+.position-rank { font-family: var(--font-numerals); font-size: var(--step-4); letter-spacing: .12em; line-height: 1; }
+h2 .position-number { margin-left: var(--space-2); }
+.status { font-size: var(--step-1); font-weight: 700; min-height: 1lh; }
+
+.moves { margin: var(--space-2) 0 0; padding: 0 0 0 2.6rem; max-height: 14rem; overflow-y: auto; font-variant-numeric: tabular-nums; }
+.moves li { padding: .1rem 0; }
+.moves li::marker { color: var(--muted); }
+.moves span { display: inline-block; min-width: 4.6rem; }
+
+.footer { padding: var(--space-4); border-top: 1px solid var(--border); color: var(--muted); font-size: var(--step--1); text-align: center; }
+.footer p { margin: 0; }
+.footer .kn-link { display: inline-block; padding: .45rem .2rem; }
+
+/* Board */
+.board {
+  display: grid; grid-template-columns: repeat(8, 1fr);
+  width: min(100%, max(18rem, calc(100dvh - 9rem)));
+  aspect-ratio: 1; margin: 0 auto;
+  border: 3px solid var(--border); border-radius: var(--radius-panel);
+  background: var(--sq-light);
+  forced-color-adjust: none; /* the board is a picture: it keeps its colours in forced-colours mode */
+  user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+.sq {
+  position: relative; display: block; min-width: 0; padding: 0; margin: 0; border: 0; border-radius: 0;
+  aspect-ratio: 1; background: var(--sq-light); color: var(--sq-ink); font: inherit; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sq.dark { background: var(--sq-dark); }
+.sq[aria-disabled="true"] { cursor: default; }
+.sq img { position: absolute; inset: 4%; width: 92%; height: 92%; pointer-events: none; }
+.sq .coord { position: absolute; font: 700 .68rem/1 var(--font-body); pointer-events: none; }
+.sq .coord.file { right: 3px; bottom: 2px; }
+.sq .coord.rank { left: 3px; top: 2px; }
+.sq.last { background-image: linear-gradient(rgb(255 210 118 / .55), rgb(255 210 118 / .55)); }
+.sq.selected { background: var(--sq-selected); box-shadow: inset 0 0 0 4px var(--sq-ink); }
+.sq.check { box-shadow: inset 0 0 0 5px #B00020, inset 0 0 0 8px #fff; }
+.sq .mark { position: absolute; pointer-events: none; display: none; }
+.sq.target .mark { display: block; inset: 34%; border-radius: 50%; background: var(--sq-ink); box-shadow: 0 0 0 3px #fff; }
+.sq.target.capture .mark, .sq.target.castle .mark { inset: 5%; background: none; border: 5px solid var(--sq-ink); box-shadow: 0 0 0 2px #fff, inset 0 0 0 2px #fff; }
+.sq.target.castle .mark { border-style: dashed; border-radius: 12%; }
+.sq:hover:not([aria-disabled="true"]) { filter: brightness(1.08); }
+.sq:focus-visible { outline: 4px solid var(--sq-ink); outline-offset: -4px; box-shadow: inset 0 0 0 8px #fff; z-index: 1; }
+
+/* Promotion dialog */
+.promotion-choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); margin-top: var(--space-4); }
+.promotion-choices button {
+  display: grid; justify-items: center; gap: .2rem; padding: var(--space-2) .2rem; min-height: var(--target-min);
+  background: var(--sq-light); color: var(--sq-ink); border: 2px solid var(--border); border-radius: var(--radius-control);
+  font: 700 var(--step--1)/1.2 var(--font-body); cursor: pointer; forced-color-adjust: none;
+}
+.promotion-choices img { width: 100%; max-width: 4rem; aspect-ratio: 1; }
+
+.kn-404 h1 { font-size: var(--step-3); }

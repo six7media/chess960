@@ -1,0 +1,15 @@
+/* Font packages: role stacks only. Apply with data-fonts="<id>".
+   Projects self-host the OFL files: copy the families they use from Claude Code/assets/fonts/ together with
+   faces.css (ready @font-face rules), and add the rows from assets/ASSETS.md to their own ledger (D-05).
+   The review gallery previews the faces from Google Fonts.
+   Every stack ends in a system fallback, so a missing file degrades to readable text. */
+
+[data-fonts] { font-family: var(--font-body); }
+
+[data-fonts="cockpit"] { --font-display: "B612", system-ui, sans-serif; --font-body: "B612", system-ui, sans-serif; --font-mono: "B612 Mono", ui-monospace, monospace; --font-numerals: "DSEG7 Classic", "B612 Mono", ui-monospace, monospace; }
+[data-fonts="inscription"] { --font-display: "Cinzel", Georgia, serif; --font-body: "Spectral", Georgia, serif; --font-numerals: "Spectral", Georgia, serif; }
+[data-fonts="hyperlegible"] { --font-display: "Atkinson Hyperlegible", system-ui, sans-serif; --font-body: "Atkinson Hyperlegible", system-ui, sans-serif; --font-numerals: "Atkinson Hyperlegible", system-ui, sans-serif; }
+[data-fonts="teleprinter"] { --font-display: "VT323", ui-monospace, monospace; --font-body: "Courier Prime", "Courier New", monospace; --font-mono: "VT323", ui-monospace, monospace; --font-numerals: "VT323", ui-monospace, monospace; }
+[data-fonts="loom"] { --font-display: "Jacquard 24", Georgia, serif; --font-body: "Alegreya Sans", system-ui, sans-serif; --font-numerals: "Alegreya Sans", system-ui, sans-serif; }
+[data-fonts="modular"] { --font-display: "Handjet", system-ui, sans-serif; --font-body: "Overpass", system-ui, sans-serif; --font-numerals: "Handjet", system-ui, sans-serif; }
+[data-fonts="specimen"] { --font-display: "League Gothic", "Arial Narrow", sans-serif; --font-body: "Sorts Mill Goudy", Georgia, serif; --font-numerals: "Sorts Mill Goudy", Georgia, serif; }

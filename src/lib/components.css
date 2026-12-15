@@ -1,0 +1,116 @@
+/* Component recipes: one shared set for every style.
+   Structure, semantics and keyboard behaviour live here; styles change only role tokens.
+   Interactive recipes are wired by components.js (KnComponents.init). Markup for each is in gallery.html. */
+
+/* Generic secondary button used inside recipes */
+.kn-ghost { min-height: var(--target-min, 44px); min-width: var(--target-min, 44px); padding: 0 .9rem; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border: 1.5px solid var(--border); border-radius: var(--radius-control); background: transparent; color: var(--text); font: 600 var(--step--1)/1 var(--font-body); cursor: pointer; }
+.kn-ghost:hover { box-shadow: inset 0 0 0 1.5px var(--border); }
+.kn-ghost[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.kn-ghost.kn-destructive { border-color: var(--danger); color: var(--danger); }
+
+/* Skip link (UI-1): off-screen until focused */
+.kn-skip { position: absolute; left: var(--space-2); top: var(--space-2); z-index: 100; padding: .6rem 1rem; background: var(--surface); color: var(--text); border: 2px solid var(--focus); border-radius: var(--radius-control); transform: translateY(-300%); }
+.kn-skip:focus { transform: none; }
+
+/* Links: underline always, thicker on hover (UI-1) */
+.kn-link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.kn-link:hover { text-decoration-thickness: 3px; }
+
+/* Site header with a menu that collapses by the header's own width (UI-1, POL-5) */
+.kn-header { container-type: inline-size; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); padding: var(--space-2) var(--space-4); background: var(--surface); border-bottom: 1px solid var(--border); }
+.kn-brand { font: 600 var(--step-1)/1 var(--font-display); color: var(--text); text-decoration: none; display: inline-flex; align-items: center; min-height: var(--target-min, 44px); }
+.kn-menu-button { display: none; }
+.kn-menu { display: flex; flex-wrap: wrap; gap: var(--space-1); list-style: none; margin: 0; padding: 0; }
+.kn-menu a { display: inline-flex; align-items: center; min-height: var(--target-min, 44px); padding: 0 .75rem; color: var(--text); text-decoration: none; border-radius: var(--radius-control); }
+.kn-menu a:hover { text-decoration: underline; }
+.kn-menu a[aria-current="page"] { font-weight: 700; box-shadow: inset 0 -3px 0 var(--focus); }
+@container (max-width: 30rem) {
+  .kn-menu-button { display: inline-flex; }
+  .kn-menu { display: none; flex-basis: 100%; flex-direction: column; }
+  .kn-header[data-open] .kn-menu { display: flex; }
+}
+
+/* Sticky header (UI-3, optional) */
+.kn-sticky { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; }
+
+/* Loading indicator (UI-1): the text carries the meaning; the bar is decoration */
+.kn-loading { display: flex; align-items: center; gap: var(--space-2); color: var(--muted); }
+.kn-loading::before { content: ""; flex: none; width: 2.5rem; height: .35rem; border-radius: 999px; background: linear-gradient(90deg, transparent 0 25%, var(--focus) 25% 55%, transparent 55%) color-mix(in srgb, var(--focus) 25%, transparent); background-size: 200% 100%; }
+@media (prefers-reduced-motion: no-preference) { .kn-loading::before { animation: kn-load 1.1s linear infinite; } }
+@keyframes kn-load { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* Form fields with hint, error and success states (UI-1, RSP-6) */
+.kn-field { display: grid; gap: var(--space-1); }
+.kn-field label { font-weight: 600; }
+.kn-hint { color: var(--muted); font-size: var(--step--1); }
+.kn-input { min-height: var(--target-min, 44px); padding: .5rem .75rem; border: 1.5px solid var(--border); border-radius: var(--radius-control); background: var(--surface); color: var(--text); font: inherit; min-width: 0; }
+.kn-input[aria-invalid="true"] { border: 2px solid var(--danger); }
+.kn-error { color: var(--danger); font-weight: 600; font-size: var(--step--1); }
+.kn-error-summary { display: grid; gap: var(--space-1); padding: var(--space-3) var(--space-4); border: 2px solid var(--danger); border-radius: var(--radius-control); background: var(--surface); }
+.kn-error-summary h3 { margin: 0; font-size: var(--step-0); }
+.kn-success { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3); border: 2px solid var(--success); border-radius: var(--radius-control); background: var(--surface); color: var(--text); }
+.kn-success::before { content: "✓"; font-weight: 700; color: var(--success); }
+
+/* Password show/hide (UI-6) */
+.kn-password { display: flex; gap: var(--space-2); }
+.kn-password .kn-input { flex: 1; }
+
+/* Search (UI-3, optional) */
+.kn-search { display: flex; gap: var(--space-2); }
+.kn-search .kn-input { flex: 1; }
+
+/* Confirmation dialog that names the item (UI-1); native <dialog> traps focus */
+.kn-dialog { width: min(28rem, calc(100vw - 2rem)); border: 1px solid var(--border); border-radius: var(--radius-panel); background: var(--surface); color: var(--text); padding: var(--space-6); box-shadow: var(--shadow-2); }
+.kn-dialog::backdrop { background: rgb(0 0 0 / .45); }
+.kn-dialog h2 { margin: 0 0 var(--space-2); font: 600 var(--step-2)/1.2 var(--font-display); }
+.kn-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-6); }
+
+/* Empty state that invites the first action (UX-2) */
+.kn-empty { display: grid; justify-items: center; text-align: center; gap: var(--space-3); padding: var(--space-8) var(--space-4); border: 2px dashed color-mix(in srgb, var(--border) 60%, transparent); border-radius: var(--radius-panel); }
+.kn-empty-art { width: 4.5rem; height: 4.5rem; border-radius: 50%; background: color-mix(in srgb, var(--accent) 25%, var(--surface)); display: grid; place-items: center; font-size: 2rem; }
+.kn-empty h3 { margin: 0; font: 600 var(--step-1)/1.2 var(--font-display); }
+.kn-empty p { margin: 0; max-width: 36ch; color: var(--muted); }
+
+/* 404 page (D-12): plain message, a way home, and search */
+.kn-404 { display: grid; gap: var(--space-3); justify-items: start; }
+.kn-404 .kn-code { font: 700 var(--step-4)/1 var(--font-numerals, var(--font-display)); color: var(--muted); }
+.kn-404 h2 { margin: 0; font: 600 var(--step-2)/1.2 var(--font-display); }
+
+/* Announcement banner (UI-4): in the page flow, never an overlay or a consent prompt */
+.kn-banner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); padding: var(--space-2) var(--space-4); background: color-mix(in srgb, var(--accent) 18%, var(--surface)); color: var(--text); border-bottom: 1px solid var(--border); }
+.kn-banner p { margin: 0; flex: 1 1 14rem; }
+
+/* Floating contact button (UI-5): small, labelled, and the page reserves room so it never covers content */
+.kn-float-contact { position: fixed; right: max(var(--space-4), env(safe-area-inset-right, 0px)); bottom: max(var(--space-4), env(safe-area-inset-bottom, 0px)); z-index: 50; display: inline-flex; align-items: center; gap: .4rem; min-height: var(--target-min, 44px); padding: 0 1rem; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-weight: 600; text-decoration: none; box-shadow: var(--shadow-2); }
+.kn-has-float-contact { padding-bottom: calc(var(--target-min, 44px) + 2 * var(--space-4)); }
+
+/* FAQ on native <details> (SEO-7) */
+.kn-faq { display: grid; gap: var(--space-2); }
+.kn-faq details { border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface); }
+.kn-faq summary { min-height: var(--target-min, 44px); display: flex; align-items: center; gap: var(--space-2); padding: .55rem var(--space-4); cursor: pointer; font-weight: 600; list-style: none; }
+.kn-faq summary::-webkit-details-marker { display: none; }
+.kn-faq summary::before { content: "+"; font-family: var(--font-mono); width: 1ch; }
+.kn-faq details[open] summary::before { content: "−"; }
+.kn-faq details > div { padding: 0 var(--space-4) var(--space-4); }
+
+/* Copy button with a spoken result (UI-3, optional) */
+.kn-copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.kn-copy-row code { padding: .35rem .55rem; border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface); overflow-wrap: anywhere; }
+.kn-status { font-size: var(--step--1); color: var(--muted); min-height: 1.2em; }
+
+/* Reading progress (UI-3, optional): a real progressbar, focus colour so it meets 3:1 */
+.kn-progress { height: 4px; background: color-mix(in srgb, var(--border) 30%, transparent); }
+.kn-progress > span { display: block; height: 100%; width: 0; background: var(--focus); }
+
+/* Print (UI-3): drop chrome and motion, print link targets */
+@media print {
+  .kn-skip, .kn-menu-button, .kn-banner, .kn-float-contact, .kn-progress, [data-no-print], .kn-sample canvas { display: none !important; }
+  body { background: #fff; color: #000; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .85em; }
+}
+
+/* Forced colours: keep recipe edges visible */
+@media (forced-colors: active) {
+  .kn-ghost, .kn-input, .kn-faq details, .kn-dialog, .kn-empty, .kn-success, .kn-error-summary { border-color: CanvasText; }
+  .kn-progress > span { background: Highlight; }
+}
