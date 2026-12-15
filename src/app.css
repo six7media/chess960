@@ -22,6 +22,10 @@
 @media (forced-colors: active) { .btn-signal { border: 2px solid ButtonText; } }
 @media (max-width: 22rem) { .sq .coord { display: none; } }
 
+/* Under reduced motion the library gives every element a 1ms transition. Inherited colours then arrive one level
+   at a time, and on a busy device text stays black on the dark page for a moment. No transitions at all fixes it. */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-property: none !important; } }
+
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; line-height: var(--line-body); }
