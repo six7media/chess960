@@ -6,6 +6,12 @@
 }
 
 :{$PORT} {
+	# The page's own CSP is in its HTML; frame-ancestors only works as a header.
+	header {
+		Content-Security-Policy "frame-ancestors 'none'"
+		X-Frame-Options DENY
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+	}
 	handle {$LINDBLUM_BASE_PATH}healthz {
 		respond "ok"
 	}

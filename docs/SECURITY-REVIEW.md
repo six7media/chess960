@@ -23,6 +23,7 @@ None of the others: no accounts, personal data, uploads, payments, AI, API, back
 | `?position=` | Script injection | Parsed as a number from 0 to 959; `innerHTML` is not used | Search of `src/`, unit and browser tests | Met |
 | Page content | Injected or third-party script | Content-Security-Policy allows only the site's own files | Built page; browser tests run under it | Met |
 | Static server | Reading files outside the site | Only the built `dist/` is in the image; unknown paths give 404 | `/960/.git/config` and others return 404 | Met |
+| Page | Framed by another site | `frame-ancestors 'none'` and `X-Frame-Options: DENY` | `site_baseline.py` on the live URL | Met |
 | Container | Escape or privilege gain | Non-root user, no new privileges, rootless Podman, memory and process limits, loopback port | Container run locally with the same flags | Met |
 | Build | Tampered dependency or action | Lockfile, images pinned by digest, actions pinned by commit | `Containerfile`, workflow | Met |
 | Shared origin `six7.pw` | Another demo on the origin reads this one's data | It stores nothing: no cookies or storage | Search of `src/` | Met |

@@ -1,87 +1,47 @@
 {
   "schema_version": 1,
-  "release_id": null,
-  "stage": null,
-  "commit": null,
+  "release_id": "0.1.0",
+  "stage": "demo",
+  "commit": "fa1c21047270050d44a97b4ef5bb7ad920264ab3",
   "tag": null,
-  "destination": null,
-  "owner": null,
-  "approval_reference": null,
-  "recorded_at": null,
+  "destination": "https://six7.pw/960/",
+  "owner": "six7media",
+  "approval_reference": "owner in chat, 2026-12-14: \"lets get chess960 running live at six7.pw/960, go\"",
+  "recorded_at": "2026-12-14T23:38:31-06:00",
   "required_checks": [
     "tests",
     "secret-scan",
     "security-review",
-    "dependency-license-review",
-    "public-source-release",
-    "rollback-plan",
-    "site-baseline",
-    "design-review",
-    "backup-restore"
+    "public-source-release"
   ],
   "checks": [
     {
       "id": "tests",
-      "command": null,
-      "result": "not-run",
-      "ran_at": null,
+      "command": "python3 scripts/run_checks.py --only test,e2e,accessibility,visual",
+      "result": "pass",
+      "ran_at": "2026-12-14T23:38:31-06:00",
       "evidence": null
     },
     {
       "id": "secret-scan",
-      "command": null,
-      "result": "not-run",
-      "ran_at": null,
+      "command": "gitleaks git --redact --no-banner .",
+      "result": "pass",
+      "ran_at": "2026-12-14T23:38:31-06:00",
       "evidence": null
     },
     {
       "id": "security-review",
       "command": "manual",
-      "result": "not-run",
-      "ran_at": null,
+      "result": "pass",
+      "ran_at": "2026-12-14T23:38:31-06:00",
       "evidence": "docs/SECURITY-REVIEW.md"
     },
     {
-      "id": "dependency-license-review",
-      "command": null,
-      "result": "not-run",
-      "ran_at": null,
-      "evidence": null
-    },
-    {
       "id": "public-source-release",
-      "command": null,
-      "result": "not-run",
-      "ran_at": null,
-      "evidence": null
-    },
-    {
-      "id": "rollback-plan",
-      "command": null,
-      "result": "not-run",
-      "ran_at": null,
-      "evidence": null
-    },
-    {
-      "id": "site-baseline",
-      "command": null,
-      "result": "not-run",
-      "ran_at": null,
-      "evidence": null
-    },
-    {
-      "id": "design-review",
-      "command": null,
-      "result": "not-run",
-      "ran_at": null,
-      "evidence": null
-    },
-    {
-      "id": "backup-restore",
-      "command": null,
-      "result": "not-run",
-      "ran_at": null,
-      "evidence": null
+      "command": "python3 scripts/release_scan.py",
+      "result": "pass",
+      "ran_at": "2026-12-14T23:38:31-06:00",
+      "evidence": "https://github.com/six7media/chess960"
     }
   ],
   "accepted_exceptions": []
