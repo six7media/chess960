@@ -18,13 +18,7 @@
   --sq-selected: #FFD276;
 }
 
-/* The library's forced-colours button border loses to .btn-signal's own `border: 0`; restore it. */
-@media (forced-colors: active) { .btn-signal { border: 2px solid ButtonText; } }
 @media (max-width: 22rem) { .sq .coord { display: none; } }
-
-/* Under reduced motion the library gives every element a 1ms transition. Inherited colours then arrive one level
-   at a time, and on a busy device text stays black on the dark page for a moment. No transitions at all fixes it. */
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-property: none !important; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }

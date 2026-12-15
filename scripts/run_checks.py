@@ -9,6 +9,9 @@ set. A `null` command passes as "not applicable" only with a reason in `quality.
 a check listed with a reason in `quality.ci_deferred` (a scanner the hosted runner doesn't install) is
 reported as deferred to the work host, where the release evidence still requires it to pass. `--only` that
 matches nothing fails, and so does a run in which no check ran at all.
+
+Commands run without a shell. `a && b` runs in order and stops at the first failure; any other shell syntax
+(pipes, redirects, `;`) fails with a message, so put it in a script. Quote globs: the tool expands them.
 """
 import argparse
 import datetime as dt
@@ -23,6 +26,32 @@ ROOT = Path(__file__).resolve().parents[1]
 ORDER = ['setup', 'lint', 'types', 'test', 'build', 'accessibility', 'visual', 'motion', 'performance',
          'secret-scan', 'dependency-scan', 'sast', 'sbom', 'config-scan', 'container-scan', 'dynamic-scan']
 RUNNERS = {'npx', 'npm', 'python3', 'uv', 'node'}
+
+
+def steps(command):
+    """The argument lists of `a && b`, in order. ValueError for shell syntax this runner doesn't support."""
+    lexer = shlex.shlex(command, posix=True, punctuation_chars=True)
+    lexer.whitespace_split = True
+    lexer.commenters = ''
+    found = [[]]
+    for token in lexer:
+        if token == '&&':
+            found.append([])
+        elif token and set(token) <= set('();<>|&'):
+            raise ValueError(f'unsupported shell syntax {token!r}; put it in a script')
+        else:
+            found[-1].append(token)
+    if not all(found):
+        raise ValueError('an empty command')
+    return found
+
+
+def run(command):
+    """The exit code of the first step that fails, or 0."""
+    for argv in steps(command):
+        if code := subprocess.run(argv, cwd=ROOT).returncode:
+            return code
+    return 0
 
 
 def main():
@@ -61,13 +90,16 @@ def main():
             for key, value in values.items():
                 if value:
                     command = command.replace('{' + key + '}', shlex.quote(value))
-            tool = shlex.split(command)[0]
-            if tool not in RUNNERS and not shutil.which(tool):
-                result = f'FAIL: {tool} is not installed'
-            else:
+            try:
+                tools = [argv[0] for argv in steps(command)]
+            except ValueError as error:
+                tools, result = [], f'FAIL: {error}'
+            if absent := [t for t in tools if t not in RUNNERS and not shutil.which(t)]:
+                result = f'FAIL: {", ".join(absent)} is not installed'
+            elif not result:
                 print(f'== {check}: {command}', flush=True)
                 ran += 1
-                code = subprocess.run(shlex.split(command), cwd=ROOT).returncode
+                code = run(command)
                 result = 'pass' if code == 0 else f'FAIL (exit {code})'
         failed += result.startswith('FAIL')
         results.append({'id': check, 'command': command, 'result': result,

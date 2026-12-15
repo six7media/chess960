@@ -82,7 +82,8 @@
   *, *::before, *::after {
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 1ms !important;
+    /* Never a short duration instead: on every element, inherited colours would then arrive one level at a time. */
+    transition-property: none !important;
     scroll-behavior: auto !important;
   }
 }
@@ -98,7 +99,6 @@
 /* Forced colours: keep edges and focus visible with system colours. */
 @media (forced-colors: active) {
   :focus-visible { outline-color: Highlight; }
-  [class^="btn-"], [class*=" btn-"] { border: 2px solid ButtonText; }
 }
 
 /* Screen-reader-only text for decorative samples that carry a text alternative. */

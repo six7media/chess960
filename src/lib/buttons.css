@@ -47,3 +47,9 @@
 .btn-tab { background: var(--surface); color: var(--text); border: var(--border-width, 1px) solid var(--border); border-bottom: 0; border-radius: var(--radius-panel, .75rem) var(--radius-panel, .75rem) 0 0; padding-inline: 1.3rem; }
 .btn-tab:hover { box-shadow: inset 0 -3px 0 var(--accent); }
 .btn-tab:is([aria-pressed="true"], [aria-selected="true"]) { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+/* Forced colours: every button keeps a visible edge. Last in this file, after the styles that set `border: 0`
+   (signal, enamel, ticket, label tape), which would otherwise win at the same specificity. */
+@media (forced-colors: active) {
+  [class^="btn-"], [class*=" btn-"] { border: 2px solid ButtonText; }
+}
