@@ -2,12 +2,12 @@
   "schema_version": 1,
   "release_id": "0.1.0",
   "stage": "demo",
-  "commit": "fa1c21047270050d44a97b4ef5bb7ad920264ab3",
+  "commit": "fc1b2d53f4839139b5aa4588041a2b1f7a6d2efb",
   "tag": null,
   "destination": "https://six7.pw/960/",
   "owner": "six7media",
   "approval_reference": "owner in chat, 2026-12-14: \"lets get chess960 running live at six7.pw/960, go\"",
-  "recorded_at": "2026-12-14T23:38:31-06:00",
+  "recorded_at": "2026-12-15T00:00:02-06:00",
   "required_checks": [
     "tests",
     "secret-scan",
@@ -19,28 +19,28 @@
       "id": "tests",
       "command": "python3 scripts/run_checks.py --only test,e2e,accessibility,visual",
       "result": "pass",
-      "ran_at": "2026-12-14T23:38:31-06:00",
+      "ran_at": "2026-12-15T00:00:02-06:00",
       "evidence": null
     },
     {
       "id": "secret-scan",
       "command": "gitleaks git --redact --no-banner .",
       "result": "pass",
-      "ran_at": "2026-12-14T23:38:31-06:00",
+      "ran_at": "2026-12-15T00:00:02-06:00",
       "evidence": null
     },
     {
       "id": "security-review",
       "command": "manual",
       "result": "pass",
-      "ran_at": "2026-12-14T23:38:31-06:00",
+      "ran_at": "2026-12-15T00:00:02-06:00",
       "evidence": "docs/SECURITY-REVIEW.md"
     },
     {
       "id": "public-source-release",
       "command": "python3 scripts/release_scan.py",
       "result": "pass",
-      "ran_at": "2026-12-14T23:38:31-06:00",
+      "ran_at": "2026-12-15T00:00:02-06:00",
       "evidence": "https://github.com/six7media/chess960"
     }
   ],
