@@ -13,3 +13,4 @@
 | New-game dialog | `confirm-dialog` (`kn-dialog`) | open, closed | native `<dialog>`; names the game and its move count; Escape cancels | surface, border, shadow-2 | max width 28rem | kit |
 | Promotion dialog | `kn-dialog` + `.promotion-choices` | open, closed | native `<dialog>`; four named buttons; Escape cancels the move | surface, border; fixed `--sq-light` | 4 columns | project |
 | 404 page | `not-found` (`kn-404`) | static | heading, link back | muted, text | | kit |
+| Site footer | `tools/site-footer.ts` from `footer.json`, `.site-footer-standard` | static | inside `<footer>`; links | muted, step--1 | wraps, centred | project |
