@@ -10,6 +10,7 @@ for (const route of routes) {
       await page.goto(route);
       await expect(page).toHaveScreenshot(`${route.replace(/\W+/g, '_') || 'home'}-${colorScheme}.png`, {
         fullPage: true, animations: 'disabled', maxDiffPixelRatio: 0.002,
+        mask: [page.locator('[data-site-footer] p').first()], // holds the date of the last change
       });
     });
   }

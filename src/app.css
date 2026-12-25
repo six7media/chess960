@@ -64,6 +64,14 @@ h2 .position-number { margin-left: var(--space-2); }
 .footer { padding: var(--space-4); border-top: 1px solid var(--border); color: var(--muted); font-size: var(--step--1); text-align: center; }
 .footer p { margin: 0; }
 .footer .kn-link { display: inline-block; padding: .45rem .2rem; }
+.site-footer-standard { line-height: 1.6; }
+.site-footer-standard .dot { padding-right: .25em; } /* Overpass sets its middle dot tight to the next word */
+.site-footer-standard a { color: inherit; text-decoration: underline; text-underline-offset: .2em; display: inline-block; padding: .25rem 0; }
+
+/* The privacy page: one readable column */
+.prose { max-width: 42rem; grid-template-columns: minmax(0, 1fr); }
+.prose h1 { font-size: var(--step-4); }
+.prose p { margin-top: var(--space-4); }
 
 /* Board */
 .board {
